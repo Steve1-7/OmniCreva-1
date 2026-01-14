@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniCreva | Engineering the Digital Whole</title>
+<link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+
+<style>
+:root {
+  --green: #22FF88;
+  --cyan: #00E5FF;
+  --purple: #7C5CFF;
+  --dark-bg: #0B0B0B;
+  --text-primary: #F5F5F5;
+  --text-secondary: #9CA3AF;
+}
+
+/* --- Global Styles --- */
+body {margin:0; font-family:'Satoshi',sans-serif; background:var(--dark-bg); color:var(--text-primary);}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5cm 5% 0.5cm; /* EXACT 1cm from top */
+  background: transparent;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 200px;   /* optional – better balance */
+  margin-top: 0;
+}
+
+nav ul{list-style:none; display:flex; gap:30px;}
+nav ul li a{color:var(--text-primary); font-weight:500; text-decoration:none; transition:.3s;}
+nav ul li a:hover{color:var(--green);}
+
+#home-wrapper {
+  min-height: 100vh;
+  position: relative;
+  background:
+    linear-gradient(
+      rgba(11, 11, 11, 0.388),
+      rgba(11, 11, 11, 0.588)
+    ),
+    url("img/OClo.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+#home-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: inherit;
+  filter: blur(18px);
+  transform: scale(1.1);
+  z-index: -1;
+}
+
+
+/* --- Hero Section --- */
+.hero {
+  min-height: calc(100vh - 160px); /* accounts for header height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 10%;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+
+.mni-text {opacity:0; transform: translateY(30px);}
+.motto {margin-top:20px; font-size:1.5rem; color:var(--green); opacity:0; transform: translateY(30px); transition:.6s ease;}
+
+.hero-btn {
+  margin-top: 30px;
+  padding: 15px 30px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.hero-btn.primary {
+  border-color: var(--green);
+}
+
+.hero-btn.primary:hover {
+  background: var(--green);
+  color: var(--dark-bg);
+}
+
+.hero-btn.secondary {
+  border-color: var(--purple);
+   text-decoration: none;
+}
+
+.hero-btn.secondary:hover {
+  background: var(--purple);
+  color: var(--dark-bg);
+}
+
+/* --- Animations --- */
+@keyframes slideIn {0%{opacity:0; transform:translateX(-100px);}100%{opacity:1; transform:translateX(0);}}
+@keyframes fadeUp {0%{opacity:0; transform:translateY(30px);}100%{opacity:1; transform:translateY(0);}}
+
+.animate-logo {animation:slideIn 1s forwards;}
+.animate-mni {animation:fadeUp 1s forwards; animation-delay:0.8s;}
+.animate-motto {animation:fadeUp 1s forwards; animation-delay:1s;}
+.animate-btn-1,
+.animate-btn-2 {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s forwards;
+}
+
+.animate-btn-1 {
+  animation-delay: 2.1s;
+}
+
+.animate-btn-2 {
+  animation-delay: 2.6s;
+}
+
+/* --- Responsive --- */
+@media(max-width:768px){.hero-logo{flex-direction:column; align-items:flex-start; font-size:2.5rem;}}
+
+/* ----------------- Section Titles ----------------- */
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      color: var(--cyan);
+    }
+
+    /* ----------------- Cards ----------------- */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 30px;
+  border-radius: 16px;
+  width: 300px;
+  transition: 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: var(--green);
+}
+
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: var(--purple);
+    }
+    .card i {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  color: var(--green);
+  transition: 0.4s ease;
+  filter: drop-shadow(0 0 0 transparent);
+}
+
+.card:hover i {
+  filter:
+    drop-shadow(0 0 6px rgba(34, 255, 136, 0.8))
+    drop-shadow(0 0 18px rgba(34, 255, 136, 0.6));
+}
+
+#solutions .card i { color: var(--green); }
+#services .card i  { color: var(--cyan); }
+#work .card i      { color: var(--purple); }
+#process .card i   { color: var(--green); }
+#about .card i     { color: var(--cyan); }
+#insights .card i  { color: var(--purple); }
+
+#services .card:hover i {
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.8));
+}
+
+#work .card:hover i,
+#insights .card:hover i {
+  filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.8));
+}
+
+
+
+    /* ----------------- Footer ----------------- */
+    footer {
+      background: var(--dark-bg);
+      padding: 50px 10%;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      color: var(--text-secondary);
+    }
+
+    /* ----------------- Responsive ----------------- */
+    @media (max-width: 768px) {
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+
+ /* Preloader styles */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--dark-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.preloader-logo {
+  width: 260px;              /* Bigger logo */
+  max-width: 70vw;           /* Responsive on small screens */
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity:1; }
+  50% { transform: scale(1.1); opacity:0.7; }
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  color: #fff;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  z-index: 9999;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 55px;
+    height: 55px;
+    font-size: 26px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+.whatsapp-float {
+  text-decoration: none;   /* removes underline */
+}
+
+.whatsapp-float i {
+  text-decoration: none;
+  line-height: 1;          /* prevents tiny baseline artifacts */
+}
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 15px;
+}
+
+.card-intro {
+  transition: opacity 0.3s ease;
+}
+
+/* Service list hidden by default */
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.service-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--white-bg);
+  margin-bottom: 8px;
+}
+
+.service-list li i {
+  color: var(--green);
+  font-size: 0.9rem;
+}
+
+/* Hover expand */
+.card:hover .service-list {
+  max-height: 320px;
+  opacity: 1;
+}
+
+/* Slight fade of intro text on hover */
+.card:hover .card-intro {
+  opacity: 0.6;
+}
+
+/* Mobile: always visible (no hover) */
+@media (max-width: 768px) {
+  .service-list {
+    max-height: none;
+    opacity: 1;
+  }
+}
+ .btn {
+  padding: 18px 76px;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+.btn-outline {
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid var(--green);
+}
+
+.btn-outline:hover {
+  background-color:  var(--green);
+  border-color:  var(--green);
+  color:var(--dark-bg);
+}
+.btn-primary {
+  background-color: transparent;
+  color: var(--white-bg);
+  border: 2px solid var(--purple);
+}
+
+.btn-primary:hover {
+  background-color: var(--purple);
+  border-color: var(--purple);
+  
+}
+/* ================= MODALS ================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  z-index: 10000;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: var(--dark-bg);
+  margin: 80px auto;
+  padding: 40px;
+  width: 90%;
+  max-width: 1200px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.close-modal {
+  font-size: 32px;
+  cursor: pointer;
+  float: right;
+  color: var(--text-secondary);
+}
+
+/* ================= GALLERY ================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 14px;
+  transition: transform 0.4s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+}
+
+/* ================= PRODUCTS ================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: 0.4s ease;
+}
+
+.product-card img {
+  max-width: 120px;
+  margin-bottom: 20px;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  border: 1px solid var(--green);
+}
+.custom-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9999;
+  flex-direction: column;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* <-- change from center */
+  overflow-y: auto;
+  padding: 40px 20px;
+}
+
+
+.custom-modal .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Horizontal Tabs */
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.gallery-filters .filter-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 2px solid #33FF33;
+  background: transparent;
+  color: #33FF33;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.gallery-filters .filter-btn.active,
+.gallery-filters .filter-btn:hover {
+  background: #33FF33;
+  color: #0b0b0b;
+}
+
+/* Images Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+}/* Digital Products Horizontal Layout */
+.web-grid {
+  display: flex;            /* horizontal layout */
+  gap: 20px;                /* space between website cards */
+  overflow-x: auto;         /* enable horizontal scrolling */
+  padding-bottom: 10px;     /* spacing for scrollbar */
+  scroll-behavior: smooth;  /* smooth scroll on scroll actions */
+}
+
+.web-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.web-grid::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+
+.web-grid::-webkit-scrollbar-thumb {
+  background: var(--green);
+  border-radius: 4px;
+}
+
+.web-card {
+  flex: 0 0 320px;          /* fixed card width for horizontal scrolling */
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-primary);
+  transition: transform 0.3s ease;
+}
+
+.web-card:hover {
+  transform: translateY(-8px);
+  border: 1px solid var(--green);
+}
+
+.web-card .preview iframe {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  border: none;
+}
+
+.web-card .web-info h4 {
+  margin-top: 15px;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.web-card .web-info a {
+  text-decoration: none;
+  color: var(--green);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.web-card .web-info a:hover {
+  color: var(--cyan);
+}
+
+/* ===== PROJECT FORM ===== */
+.project-form {
+  max-width: 520px;
+  margin: auto;
+  background: rgba(0,0,0,0.85);
+  padding: 40px;
+  border-radius: 18px;
+  border: 2px solid var(--purple);
+  color: #ffffff;
+}
+
+.project-form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--green);
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.form-group i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--green);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;   /* ← THIS FIXES IT */
+  padding: 14px 14px 14px 44px;
+  background: transparent;
+  border: 1.5px solid var(--green);
+  border-radius: 8px;
+  color: #00ff00;
+  font-size: 0.95rem;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #ffffff;
+}
+
+.form-group select {
+  appearance: none;
+}
+
+.project-form button {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+/* ===== CTA BUTTON STANDOUT ===== */
+.cta-card .btn {
+  display: block;
+  text-align: center;
+  padding: 14px 20px;
+  background: transparent;
+  border: 2px solid var(--green);      /* ← Green Borders */
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .3s ease;
+  cursor: pointer;
+}
+
+.cta-card .btn:hover {
+  background: var(--green);
+  color: #000;
+  box-shadow: 0 0 18px var(--purple);
+  transform: translateY(-3px);
+}
+
+/* ===== MODAL STRUCTURE ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.94);
+  display: none;
+  z-index: 3000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-overlay.active {
+  display: block;
+}
+
+.modal-overlay .project-form {
+  margin-top: 60px;
+}
+/* ===== FOOTER PROFESSIONAL ===== */
+.omni-footer{
+  background:#000;
+  padding:70px 0;
+  color:#ffffff;
+  border-top:2px solid var(--green);
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:28px;
+}
+
+.footer-col h3{
+  margin-bottom:14px;
+  color:var(--green);
+}
+
+.footer-col i{
+  margin-right:6px;
+  color:var(--green);
+}
+
+.footer-col ul{
+  list-style:none;
+}
+
+.footer-col li{
+  margin-bottom:8px;
+}
+
+.footer-col a{
+  color:#ffffff;
+  text-decoration:none;
+  transition:.3s ease;
+}
+
+.footer-col a:hover{
+  color:var(--purple);
+}
+
+.footer-bottom{
+  margin-top:30px;
+  padding-top:20px;
+  border-top:1px solid rgba(0,255,0,.25);
+  text-align:center;
+}
+
+.founder-line{
+  margin-top:10px;
+  font-size:.9rem;
+  opacity:.92;
+}
+
+/* ===== TESTIMONIALS SECTION ===== */
+.testimonials {
+  padding: 6rem 5%;
+  background: transparent;
+  color: #eee;
+  overflow: hidden;
+}
+
+.testimonials h1 {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  margin-bottom: 1rem;
+  color: #00E5FF;
+}
+
+.section-intro {
+  max-width: 680px;
+  opacity: 0.75;
+  margin-bottom: 3rem;
+}
+
+/* ===== CAROUSEL ===== */
+.testimonial-carousel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  outline: none;
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: scrollTestimonials 40s linear infinite;
+}
+
+/* Pause on interaction */
+.testimonial-carousel:hover .testimonial-track,
+.testimonial-carousel:focus-within .testimonial-track {
+  animation-play-state: paused;
+}
+
+/* ===== CARD ===== */
+.testimonials-col {
+  min-width: 340px;
+  max-width: 340px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.testimonials-col:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px (--purple);
+}
+
+/* ===== HEADER ===== */
+.testimonial-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.testimonial-header img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-meta h3 {
+  font-size: 1rem;
+  color: #7C5CFF;
+}
+
+.testimonial-meta span {
+  font-size: .85rem;
+  opacity: .7;
+  color: #00ff00;
+}
+
+.stars {
+  margin-top: .2rem;
+  color: gold;
+  font-size: .9rem;
+}
+
+/* ===== TEXT ===== */
+.testimonial-text {
+  font-size: .95rem;
+  line-height: 1.6;
+  opacity: .9;
+  margin: 1rem 0;
+}
+
+/* ===== LINKS ===== */
+.testimonial-link {
+  font-size: .85rem;
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.testimonial-link:hover {
+  text-decoration: underline;
+}
+
+.muted {
+  opacity: .5;
+}
+
+/* ===== GOOGLE REVIEW BADGE ===== */
+.google-review {
+  border-left: 4px solid var(--purple);
+}
+
+.google-stars {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.google-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.google-badge {
+  display: inline-block;
+  margin-top: .25rem;
+  font-size: .75rem;
+  color: #00ff00;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+@keyframes scrollTestimonials {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .testimonials-col {
+    min-width: 280px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <img src="img/Omni.png" alt="OmniCreva Logo" class="preloader-logo">
+</div>
+
+<!-- Main Site Content -->
+<div id="site-content" style="display:none;">
+
+<div id="home-wrapper">
+
+  <header>
+    <div class="logo">
+  <a href="javascript:void(0)" onclick="reloadOmni()">
+    <img src="img/Omni.png" alt="OmniCreva Logo">
+  </a>
+</div>
+
+
+    <nav>
+      <ul>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#insights">Insights</a></li>
+       <li>
+  <a href="javascript:void(0)"
+   class="hero-btn primary js-open-project"
+   id="navContact">
+  <i class="fa-brands fa-whatsapp"></i> Contact
+</a>
+</li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+ <section class="hero">
+
+  <div class="motto animate-motto">
+    Engineering the Digital Whole.
+  </div>
+
+  <div class="hero-buttons">
+    <button class="hero-btn primary animate-btn-1 js-open-project">
+  Start a Project
+</button>
+
+<a href="#work" class="hero-btn secondary animate-btn-2">
+  View Our Work
+</a>
+
+  </div>
+
+ </section>
+</div>
+
+<!---solutions---->
+<section id="solutions">
+  <h2 class="section-title reveal">Solutions</h2>
+
+  <div class="cards container">
+
+    <!-- STARTUPS -->
+    <div class="card reveal">
+      <i class="fa-solid fa-rocket card-icon"></i>
+      <h3>For Startups</h3>
+      <p class="card-intro">We help startups launch, scale, and operate efficiently.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-palette"></i> Brand identity & graphic design</li>
+        <li><i class="fa-solid fa-box-open"></i> Product packaging design</li>
+        <li><i class="fa-solid fa-globe"></i> Website & web app development</li>
+        <li><i class="fa-solid fa-code"></i> Custom software solutions</li>
+        <li><i class="fa-solid fa-chart-simple"></i> MVP & product dashboards</li>
+        <li><i class="fa-solid fa-bullhorn"></i> Digital marketing & SEO</li>
+      </ul>
+    </div>
+
+    <!-- CREATORS -->
+    <div class="card reveal">
+      <i class="fa-solid fa-pen-nib card-icon"></i>
+      <h3>For Creators</h3>
+      <p class="card-intro">We grow, manage, and monetize your digital presence.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-share-nodes"></i> Social media management</li>
+        <li><i class="fa-solid fa-arrow-trend-up"></i> Account growth & optimization</li>
+        <li><i class="fa-solid fa-box"></i> Merchandise & packaging design</li>
+        <li><i class="fa-solid fa-table-columns"></i> Unified social media dashboard</li>
+        <li><i class="fa-solid fa-laptop"></i> Personal websites & landing pages</li>
+        <li><i class="fa-solid fa-bullseye"></i> Digital marketing & engagement</li>
+      </ul>
+    </div>
+
+    <!-- BRANDS -->
+    <div class="card reveal">
+      <i class="fa-solid fa-building card-icon"></i>
+      <h3>For Brands</h3>
+      <p class="card-intro">We turn brands into scalable digital businesses.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-lightbulb"></i> Brand strategy & design</li>
+        <li><i class="fa-solid fa-boxes-stacked"></i> Product & retail packaging</li>
+        <li><i class="fa-solid fa-layer-group"></i> Websites & digital platforms</li>
+        <li><i class="fa-solid fa-gauge-high"></i> Performance dashboards</li>
+        <li><i class="fa-solid fa-share-nodes"></i> Social media management</li>
+        <li><i class="fa-solid fa-magnifying-glass"></i> SEO & growth campaigns</li>
+      </ul>
+    </div>
+
+    <!-- ENTERPRISES -->
+    <div class="card reveal">
+      <i class="fa-solid fa-network-wired card-icon"></i>
+      <h3>For Enterprises</h3>
+      <p class="card-intro">We build systems that unify, automate, and scale.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-database"></i> Enterprise dashboards & data systems</li>
+        <li><i class="fa-solid fa-diagram-project"></i> System integration</li>
+        <li><i class="fa-solid fa-shield-halved"></i> Secure infrastructure & hosting</li>
+        <li><i class="fa-solid fa-code-branch"></i> Custom software solutions</li>
+        <li><i class="fa-solid fa-bezier-curve"></i> UI/UX & product design</li>
+        <li><i class="fa-solid fa-chart-pie"></i> Digital transformation consulting</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="work">
+  <h2 class="section-title reveal">Our Work</h2>
+  <div class="buttons-container reveal" style="display: flex; gap: 20px; justify-content: center; margin-top: 20px;">
+    <a href="javascript:void(0)" class="btn btn-outline" onclick="openModal('galleryModal')">
+      Our Gallery
+    </a>
+    <a href="javascript:void(0)" class="btn btn-primary" onclick="openModal('productsModal')">
+      Digital Products
+    </a>
+  </div>
+</section>
+
+  <!-- ===== GALLERY MODAL ===== -->
+<div id="galleryModal" class="custom-modal">
+  <span class="close" onclick="closeModal('galleryModal')">&times;</span>
+
+  <!-- Horizontal Category Tabs -->
+  <div class="gallery-filters">
+    <button class="filter-btn active" onclick="showCategory('3d', this)">3D Designs</button>
+    <button class="filter-btn" onclick="showCategory('logos', this)">Logos</button>
+    <button class="filter-btn" onclick="showCategory('posters', this)">Posters</button>
+    <button class="filter-btn" onclick="showCategory('packaging', this)">Packaging</button>
+  </div>
+
+  <!-- Category Content -->
+  <div class="gallery-grid" id="3d">
+    <img src="img/3d1.jpg" alt="3D Work 1">
+    <img src="img/3d2.jpg" alt="3D Work 2">
+    <img src="img/3d1 (1).jpg" alt="3D Work 3">
+    <img src="img/ball2.jpg" alt="3D Work 4">
+    <img src="img/2_05am.png" alt="3D Work 5">
+    <img src="img/ggnn.jpg" alt="3D Work 6">
+    <img src="img/ghgn.jpg" alt="3D Work 7">
+    <img src="img/ice1.jpg" alt="3D Work 8">
+    <img src="img/gonn.jpg" alt="3D Work 9">
+    <img src="img/cube1.jpg" alt="3D Work 10">
+    <img src="img/Untitled.png" alt="3D Work 11">
+    <img src="img/cookis.png" alt="3D Work 12">
+    <img src="img/cfinal.png" alt="3D Work 13">
+  </div>
+
+  <div class="gallery-grid" id="logos" style="display:none;">
+    <img src="img/chinake.jpg" alt="Logo 1">
+    <img src="img/saseka.jpg" alt="Logo 2">
+    <img src="img/media.png" alt="Logo 3">
+    <img src="img/theo.jpg" alt="Logo 4">
+    <img src="img/steve1.jpg" alt="Logo 5">
+    <img src="img/Omni.png" alt="Logo 6">
+    <img src="img/hytkk.jpg" alt="Logo 7">
+    <img src="img/lux.png" alt="Logo 8">
+  </div>
+
+  <div class="gallery-grid" id="posters" style="display:none;">
+    <img src="img/steve4.jpg" alt="Poster 1">
+    <img src="img/stevesteve.jpg" alt="Poster 2">
+    <img src="img/shagary.jpg" alt="Poster 3">
+    <img src="img/Black Minimalist Gym Center Promo Poster - 1.png" alt="Poster 4">
+    <img src="img/Beige and Black Minimalist Campaign Instagram Post - 1.png" alt="Poster 5">
+    <img src="img/Orange and Brown Digital Marketing Agency Flyer.jpg" alt="Poster 6">
+  </div>
+
+  <div class="gallery-grid" id="packaging" style="display:none;">
+    <img src="img/products.png" alt="Packaging 1">
+    <img src="img/oill.png" alt="Packaging 2">
+    <img src="img/good.png" alt="Packaging 3">
+    <img src="img/free.png" alt="Packaging 4">
+    <img src="img/elegent.jpg" alt="Packaging 5">
+    <img src="img/generated-image.png" alt="Packaging 6">
+    <img src="img/cosmetic-jar-mockup.png" alt="Packaging 7">
+  </div>
+</div>
+
+
+<!-- Digital Products Modal -->
+<div id="productsModal" class="custom-modal">
+  <span class="close" onclick="closeModal('productsModal')">&times;</span>
+
+  <div class="web-grid">
+    <div class="web-card" data-url="http://steveportfolio.ct.ws">
+      <div class="preview">
+        <iframe loading="lazy" src="http://steveportfolio.ct.ws"></iframe>
+        <span class="fallback">Live preview not available</span>
+      </div>
+      <div class="web-info">
+        <h4>Portfolio</h4>
+        <a href="http://steveportfolio.ct.ws" target="_blank">Open Website →</a>
+      </div>
+    </div>
+
+    <div class="web-card" data-url="https://tory-cyan-2kxwuiasql.edgeone.app">
+      <div class="preview">
+        <iframe loading="lazy" src="https://tory-cyan-2kxwuiasql.edgeone.app"></iframe>
+        <span class="fallback">Live preview not available</span>
+      </div>
+      <div class="web-info">
+        <h4>Saseka Holdings</h4>
+        <a href="https://tory-cyan-2kxwuiasql.edgeone.app" target="_blank">Open Website →</a>
+      </div>
+    </div>
+
+    <div class="web-card" data-url="https://patient-dashboard.tiiny.site/">
+      <div class="preview">
+        <iframe loading="lazy" src="https://patient-dashboard.tiiny.site/"></iframe>
+        <span class="fallback">Live preview not available</span>
+      </div>
+      <div class="web-info">
+        <h4>Patient's Dashboard</h4>
+        <a href="https://patient-dashboard.tiiny.site" target="_blank">Open Website →</a>
+      </div>
+    </div>
+
+    <div class="web-card" data-url="http://stevemediaco.unaux.com">
+      <div class="preview">
+        <iframe loading="lazy" src="http://stevemediaco.unaux.com"></iframe>
+        <span class="fallback">Live preview not available</span>
+      </div>
+      <div class="web-info">
+        <h4>Kingsbarber</h4>
+        <a href="http://stevemediaco.unaux.com" target="_blank">Open Website →</a>
+      </div>
+    </div>
+
+    <div class="web-card" data-url="https://stevemediaco.zya.me">
+      <div class="preview">
+        <iframe loading="lazy" src="https://stevemediaco.zya.me"></iframe>
+        <span class="fallback">Live preview not available</span>
+      </div>
+      <div class="web-info">
+        <h4>Stevemediaco</h4>
+        <a href="https://stevemediaco.zya.me" target="_blank">Open Website →</a>
+      </div>
+    </div>
+
+    <div class="web-card" data-url="http://c4desighub.gt.tc/">
+      <div class="preview">
+        <iframe loading="lazy" src="http://c4desighub.gt.tc/"></iframe>
+        <span class="fallback">Live preview not available</span>
+      </div>
+      <div class="web-info">
+        <h4>C4 DesignHub</h4>
+        <a href="http://c4desighub.gt.tc/" target="_blank">Open Website →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Services -->
+  <section id="services">
+  <h2 class="section-title reveal">Services</h2>
+
+  <div class="cards container">
+
+    <!-- UI / UX -->
+    <div class="card reveal">
+      <i class="fa-solid fa-bezier-curve card-icon"></i>
+      <h3>UI/UX & Product Design</h3>
+      <p class="card-intro">Designing intuitive, scalable digital experiences.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-layer-group"></i> Wireframes & user flows</li>
+        <li><i class="fa-solid fa-pen-ruler"></i> High-fidelity UI design</li>
+        <li><i class="fa-solid fa-mobile-screen"></i> Responsive design systems</li>
+        <li><i class="fa-solid fa-eye"></i> UX audits & optimization</li>
+        <li><i class="fa-solid fa-cube"></i> Product prototyping</li>
+      </ul>
+    </div>
+
+    <!-- DEVELOPMENT -->
+    <div class="card reveal">
+      <i class="fa-solid fa-code card-icon"></i>
+      <h3>Web & Software Development</h3>
+      <p class="card-intro">Engineering fast, secure, scalable applications.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-globe"></i> Websites & landing pages</li>
+        <li><i class="fa-solid fa-laptop-code"></i> Web applications</li>
+        <li><i class="fa-solid fa-database"></i> Backend systems & APIs</li>
+        <li><i class="fa-solid fa-shield-halved"></i> Security & performance</li>
+        <li><i class="fa-solid fa-cloud"></i> Deployment & maintenance</li>
+      </ul>
+    </div>
+
+    <!-- DASHBOARDS -->
+    <div class="card reveal">
+      <i class="fa-solid fa-server card-icon"></i>
+      <h3>Dashboards & Hosting</h3>
+      <p class="card-intro">Data-driven platforms with reliable infrastructure.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-chart-simple"></i> Analytics dashboards</li>
+        <li><i class="fa-solid fa-gauge-high"></i> Performance monitoring</li>
+        <li><i class="fa-solid fa-database"></i> Secure data storage</li>
+        <li><i class="fa-solid fa-network-wired"></i> Cloud hosting</li>
+        <li><i class="fa-solid fa-lock"></i> Backups & uptime protection</li>
+      </ul>
+    </div>
+
+    <!-- BRANDING -->
+    <div class="card reveal">
+      <i class="fa-solid fa-palette card-icon"></i>
+      <h3>Branding & Graphic Design</h3>
+      <p class="card-intro">Building visual identities that scale.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-pen-nib"></i> Logo & brand identity</li>
+        <li><i class="fa-solid fa-box-open"></i> Packaging design</li>
+        <li><i class="fa-solid fa-image"></i> Marketing creatives</li>
+        <li><i class="fa-solid fa-print"></i> Print & digital assets</li>
+        <li><i class="fa-solid fa-wand-magic-sparkles"></i> Brand guidelines</li>
+      </ul>
+    </div>
+
+    <!-- MARKETING -->
+    <div class="card reveal">
+      <i class="fa-solid fa-chart-line card-icon"></i>
+      <h3>SEO & Digital Marketing</h3>
+      <p class="card-intro">Driving traffic, leads, and conversions.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-magnifying-glass"></i> SEO optimization</li>
+        <li><i class="fa-solid fa-bullhorn"></i> Campaign strategy</li>
+        <li><i class="fa-solid fa-arrow-trend-up"></i> Growth analytics</li>
+        <li><i class="fa-solid fa-rectangle-ad"></i> Paid ads</li>
+        <li><i class="fa-solid fa-bullseye"></i> Conversion optimization</li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="card reveal">
+      <i class="fa-solid fa-share-nodes card-icon"></i>
+      <h3>Social Media Management</h3>
+      <p class="card-intro">Scaling influence across platforms.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-calendar-days"></i> Content planning</li>
+        <li><i class="fa-solid fa-comments"></i> Community management</li>
+        <li><i class="fa-solid fa-chart-pie"></i> Insights & reporting</li>
+        <li><i class="fa-solid fa-hashtag"></i> Trend & hashtag strategy</li>
+        <li><i class="fa-solid fa-fire"></i> Engagement growth</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+
+ <section id="process">
+  <h2 class="section-title reveal">Our Process</h2>
+
+  <div class="cards container">
+
+    <!-- DISCOVER -->
+    <div class="card reveal">
+      <i class="fa-solid fa-lightbulb card-icon"></i>
+      <h3>Discover</h3>
+      <p class="card-intro">Understanding goals, users, and constraints.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-comments"></i> Client discovery sessions</li>
+        <li><i class="fa-solid fa-users"></i> Audience analysis</li>
+        <li><i class="fa-solid fa-magnifying-glass"></i> Market research</li>
+        <li><i class="fa-solid fa-clipboard-list"></i> Requirement definition</li>
+      </ul>
+    </div>
+
+    <!-- DESIGN -->
+    <div class="card reveal">
+      <i class="fa-solid fa-drafting-compass card-icon"></i>
+      <h3>Design</h3>
+      <p class="card-intro">Turning strategy into visual systems.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-sitemap"></i> UX architecture</li>
+        <li><i class="fa-solid fa-pen-ruler"></i> UI design systems</li>
+        <li><i class="fa-solid fa-palette"></i> Brand alignment</li>
+        <li><i class="fa-solid fa-eye"></i> Design validation</li>
+      </ul>
+    </div>
+
+    <!-- BUILD -->
+    <div class="card reveal">
+      <i class="fa-solid fa-gear card-icon"></i>
+      <h3>Build</h3>
+      <p class="card-intro">Engineering scalable digital products.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-code"></i> Frontend & backend development</li>
+        <li><i class="fa-solid fa-database"></i> System integration</li>
+        <li><i class="fa-solid fa-bug"></i> Testing & QA</li>
+        <li><i class="fa-solid fa-cloud-arrow-up"></i> Deployment</li>
+      </ul>
+    </div>
+
+    <!-- SCALE -->
+    <div class="card reveal">
+      <i class="fa-solid fa-arrow-trend-up card-icon"></i>
+      <h3>Scale</h3>
+      <p class="card-intro">Optimizing, growing, and evolving.</p>
+
+      <ul class="service-list">
+        <li><i class="fa-solid fa-chart-line"></i> Performance optimization</li>
+        <li><i class="fa-solid fa-rotate"></i> Iteration & improvements</li>
+        <li><i class="fa-solid fa-chart-pie"></i> Analytics & insights</li>
+        <li><i class="fa-solid fa-expand"></i> Feature expansion</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ===== INSIGHTS EXPANDED ===== -->
+<section id="insights">
+  <h2 class="section-title reveal">Insights</h2>
+
+  <div class="cards container">
+
+    <div class="card reveal">
+      <i class="fa-solid fa-brain"></i>
+      <h3>Strategy</h3>
+      <p>Business modeling, audience research, competitor analysis, and technology selection that align digital tools with real commercial objectives.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <h3>Design & UX</h3>
+      <p>User-centered interface trends, accessibility standards, interaction design, and performance-first development for engaging experiences.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-bullseye"></i>
+      <h3>Growth</h3>
+      <p>Conversion optimization, brand positioning, analytics interpretation, and multi-channel marketing approaches.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-database"></i>
+      <h3>Technology</h3>
+      <p>Web platforms, cloud tools, automation, API integrations, and secure infrastructure insights explained in practical language.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h3>Security</h3>
+      <p>Data protection, privacy compliance, authentication design, and safe coding practices for modern businesses.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>Analytics</h3>
+      <p>Understanding dashboards, user behavior metrics, SEO performance, and data-driven decision making.</p>
+    </div>
+
+    <div class="card reveal cta-card">
+      <i class="fa-solid fa-envelope-open-text"></i>
+      <h3>Get Expert Direction</h3>
+      <p>Not sure where to start? Let us translate these insights into a structured solution for your project.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== ABOUT EXPANDED ===== -->
+<section id="about">
+  <h2 class="section-title reveal">About OmniCreva</h2>
+
+  <div class="cards container">
+
+    <div class="card reveal">
+      <i class="fa-solid fa-circle-nodes"></i>
+      <h3>Unified Digital Creation</h3>
+      <p>OmniCreva provides end-to-end solutions for creators, startups, and established brands, combining digital strategy, visual design, software engineering, and marketing intelligence to deliver unified digital experiences that are consistent across platforms.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-people-group"></i>
+      <h3>Who We Serve</h3>
+      <p>We support businesses seeking digital transformation, individuals building personal brands, organizations launching online platforms, and entrepreneurs requiring creative direction from concept stage to market entry.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-laptop-file"></i>
+      <h3>What We Deliver</h3>
+      <p>Custom websites, graphic design assets, 3D visuals, branding systems, automation tools, and digital campaigns engineered to communicate clearly, load fast, and convert audience attention into measurable results.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-gears"></i>
+      <h3>Integrated Approach</h3>
+      <p>Rather than treating design, development, and marketing as separate tasks, OmniCreva merges these disciplines into one workflow so that every logo, interface, and line of code contributes to the same strategic objective.</p>
+    </div>
+
+    <div class="card reveal">
+      <i class="fa-solid fa-shield-heart"></i>
+      <h3>Values</h3>
+      <p>Transparency, user privacy, inclusive design, performance-first engineering, and collaborative relationships that allow clients to remain in control while benefiting from professional expertise.</p>
+    </div>
+
+    <div class="card reveal cta-card">
+      <i class="fa-solid fa-handshake"></i>
+      <h3>Partner With OmniCreva</h3>
+      <p>Whether you need a single creative asset or a full digital ecosystem, we help transform ideas into standout solutions.</p>
+      <a href="#project" class="btn" onclick="openOmni()">Start Your Project</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <h1>Trusted by Remote Teams & Businesses</h1>
+  <p class="section-intro">
+    Feedback from founders, managers, and creatives I’ve collaborated with remotely across digital projects.
+  </p>
+
+  <div class="testimonial-carousel" tabindex="0">
+
+    <div class="testimonial-track">
+
+      <!-- Card 1 -->
+      <article class="testimonials-col reveal">
+        <div class="testimonial-header">
+          <img src="img/saseka.jpg" alt="Brian Patsamuka">
+
+          <div class="testimonial-meta">
+            <h3>Brian Patsamuka</h3>
+            <span>Founder · Saseka Holdings</span>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+
+        <p class="testimonial-text">
+          “Steve consistently delivered high-quality frontend solutions while working fully remote.
+          Communication was clear, deadlines were met, and the final product was production-ready.”
+        </p>
+
+        <a href="https://tory-cyan-2kxwuiasql.edgeone.app" target="_blank" class="testimonial-link">
+          🌐 sasekaholdings.com
+        </a>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="testimonials-col reveal">
+        <div class="testimonial-header">
+          <img src="img/logo.png" alt="Talent Harry">
+
+          <div class="testimonial-meta">
+            <h3>Talent Harry</h3>
+            <span>Business Owner · Saseka Holdings</span>
+            <div class="stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <p class="testimonial-text">
+          “Steve works independently and thinks like a product engineer.
+          He proactively identified UX issues and suggested improvements
+          beyond the initial brief.”
+        </p>
+
+        <a href="http://stevemediaco.unaux.com" target="_blank" class="testimonial-link">
+          🌐 Kingsbarber.com
+        </a>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="testimonials-col reveal">
+        <div class="testimonial-header">
+          <img src="img/loggoo.png" alt="Austin Mphahlele">
+
+          <div class="testimonial-meta">
+            <h3>Austin Mphahlele</h3>
+            <span>Creative Director · Media Agency</span>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+
+        <p class="testimonial-text">
+          “A strong communicator with solid technical judgment.
+          Steve integrated seamlessly into our remote workflow
+          and delivered clean, scalable code.”
+        </p>
+
+        <a href="https://c4designhub1.netlify.app" target="_blank" class="testimonial-link">
+          🌐 c4designhub.com
+        </a>
+      </article>
+
+      <!-- Google Review 1 -->
+<article class="testimonials-col google-review reveal">
+  <div class="testimonial-header">
+    <img src="img/google.svg" alt="Google Reviewer">
+
+    <div class="testimonial-meta">
+      <h3>Verified Google Review</h3>
+      <span>via Google Business Profile</span>
+
+      <div class="stars google-stars">
+        ★★★★★
+        <img src="img/google.svg" alt="Google" class="google-icon">
+      </div>
+      <span class="google-badge">
+  ✔ Verified on Google
+</span>
+    </div>
+  </div>
+
+  <p class="testimonial-text">
+     "Thanks for the good work"
+  </p>
+
+  <a href="https://maps.app.goo.gl/Ao1ii9noDAZoQq6x5"
+     target="_blank"
+     class="testimonial-link google-link">
+     View on Google
+  </a>
+</article>
+
+
+<!-- Google Review 2 -->
+<article class="testimonials-col google-review reveal">
+  <div class="testimonial-header">
+    <img src="img/google.svg" alt="Google Reviewer">
+
+    <div class="testimonial-meta">
+      <h3>Verified Google Review</h3>
+      <span>via Google Business Profile</span>
+
+      <div class="stars google-stars">
+        ★★★★★
+        <img src="img/google.svg" alt="Google" class="google-icon">
+      </div>
+      <span class="google-badge">
+  ✔ Verified on Google
+</span>
+
+    </div>
+  </div>
+
+  <p class="testimonial-text">
+   "Best service provider"
+  </p>
+
+  <a href="https://maps.app.goo.gl/WTMGDH3NzpPJ7Ltx7"
+     target="_blank"
+     class="testimonial-link google-link">
+     View on Google
+  </a>
+</article>
+
+
+<!-- Google Review 3 -->
+<article class="testimonials-col google-review reveal">
+  <div class="testimonial-header">
+    <img src="img/google.svg" alt="Google Reviewer">
+
+    <div class="testimonial-meta">
+      <h3>Verified Google Review</h3>
+      <span>via Google Business Profile</span>
+
+      <div class="stars google-stars">
+        ★★★★★
+        <img src="img/google.svg" alt="Google" class="google-icon">
+      </div>
+      <span class="google-badge">
+  ✔ Verified on Google
+</span>
+
+    </div>
+  </div>
+
+  <p class="testimonial-text">
+    "Best service provider"
+  </p>
+
+  <a href="https://maps.app.goo.gl/Gw6zhELz11mUR4qEA"
+     target="_blank"
+     class="testimonial-link google-link">
+     View on Google
+  </a>
+</article>
+
+
+<!-- Google Review 4 -->
+<article class="testimonials-col google-review reveal">
+  <div class="testimonial-header">
+    <img src="img/google.svg" alt="Google Reviewer">
+
+    <div class="testimonial-meta">
+      <h3>Verified Google Review</h3>
+      <span>via Google Business Profile</span>
+
+      <div class="stars google-stars">
+        ★★★★★
+        <img src="img/google.svg" alt="Google" class="google-icon">
+      </div>
+      <span class="google-badge">
+  ✔ Verified on Google
+</span>
+
+    </div>
+  </div>
+
+  <p class="testimonial-text">
+    "Best service provider"
+  </p>
+
+  <a href="https://maps.app.goo.gl/pMojiDbguzgPc42G9"
+     target="_blank"
+     class="testimonial-link google-link">
+     View on Google
+  </a>
+</article>
+
+
+      <!-- Card 4 -->
+      <article class="testimonials-col reveal">
+        <div class="testimonial-header">
+          <img src="img/shagary.jpg" alt="Mthulisi Brighton">
+
+          <div class="testimonial-meta">
+            <h3>Mthulisi Brighton</h3>
+            <span>Business Owner · Shagary Solutions</span>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+
+        <p class="testimonial-text">
+          “Steve doesn’t just execute — he understands vision and elevates it.
+          The results exceeded expectations.”
+        </p>
+
+        <span class="testimonial-link muted">
+          shagarypetroleum.com
+        </span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<br>
+<br>
+
+<a href="https://wa.me/27676283210" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chat on WhatsApp">
+   <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ===== START PROJECT MODAL ===== -->
+<div id="projectModal" class="custom-modal" style="display:none;">
+  <span class="close" onclick="closeModal('projectModal')">&times;</span>
+
+  <form class="project-form" onsubmit="sendToWhatsApp(event)">
+    <h2><i class="fa-solid fa-rocket"></i> Start a Project</h2>
+
+    <div class="form-group">
+      <i class="fa-solid fa-user"></i>
+      <input type="text" id="fullname" placeholder="Full Name" required>
+    </div>
+
+    <div class="form-group">
+      <i class="fa-solid fa-envelope"></i>
+      <input type="email" id="email" placeholder="Email Address" required>
+    </div>
+
+    <div class="form-group">
+      <i class="fa-solid fa-briefcase"></i>
+      <select id="service" required>
+        <option value="">Select Service</option>
+        <option>UI/UX & Product Design</option>
+        <option>Web & Software Development</option>
+        <option>Dashboards & Hosting</option>
+        <option>Branding & Graphic Design</option>
+        <option>SEO & Digital Marketing</option>
+        <option>Social Media Management</option>
+        <option>Custom Software / Enterprise Systems</option>
+      </select>
+    </div>
+
+    <div class="form-group textarea">
+      <i class="fa-solid fa-note-sticky"></i>
+      <textarea id="notes" rows="4" placeholder="Additional Notes (optional)"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-outline">
+      <i class="fa-brands fa-whatsapp"></i> Send to WhatsApp
+    </button>
+  </form>
+</div>
+
+<!-- ===== OMNICREVA WHATSAPP FORM ===== -->
+<div id="omniModal" class="modal-overlay">
+  <form class="project-form reveal" onsubmit="sendToWhatsapp(event)">
+
+    <h2><i class="fa-solid fa-paper-plane"></i> Start Your Project</h2>
+
+    <div class="form-group">
+      <i class="fa-solid fa-user"></i>
+      <input type="text" id="clientName" placeholder="Your Name" required>
+    </div>
+
+    <div class="form-group">
+      <i class="fa-solid fa-envelope"></i>
+      <input type="email" id="clientEmail" placeholder="Your Email" required>
+    </div>
+
+    <div class="form-group">
+      <i class="fa-solid fa-list"></i>
+      <select id="clientService" required>
+        <option value="">Choose Service</option>
+        <option>Graphic Design</option>
+        <option>3D Modelling</option>
+        <option>Web Design & Development</option>
+        <option>Digital Branding</option>
+        <option>Automation Tools</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <i class="fa-solid fa-note-sticky"></i>
+      <textarea id="clientNotes" rows="4" placeholder="Additional Notes"></textarea>
+    </div>
+
+    <button type="submit" class="btn">
+      <i class="fa-solid fa-whatsapp"></i> Send to WhatsApp
+    </button>
+
+    <button type="button" class="btn" onclick="closeOmni()">
+      <i class="fa-solid fa-xmark"></i> Cancel
+    </button>
+
+  </form>
+</div>
+
+
+  <!-- Footer -->
+ <!-- ===== FOOTER EXPANDED ONCE-OFF ===== -->
+<footer class="omni-footer">
+  <div class="container footer-grid">
+
+    <div class="footer-col">
+      <h3><i class="fa-solid fa-building"></i> OmniCreva</h3>
+      <p>Engineering the Digital Whole.</p>
+
+      <p class="footer-note">
+        &copy; 2025 OmniCreva — All Rights Reserved.<br>
+        Registered Digital Creative Office — South Africa.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3><i class="fa-solid fa-map-location-dot"></i> Office</h3>
+      <p>
+        2 Setter Street<br>
+        Honeypark, Johannesburg<br>
+        South Africa
+      </p>
+
+      <p><i class="fa-solid fa-envelope-circle-check"></i> Direct Email:<br>
+        <a href="mailto:eaziesteve@gmail.com">eaziesteve@gmail.com</a>
+      </p>
+
+      
+      <p><i class="fa-solid fa-envelope"></i> Support Email:<br>
+        <a href="mailto:eaziesteve@gmail.com">stevezuluu@gmail.com</a>
+      </p>
+
+      <p><i class="fa-solid fa-envelope"></i> Enquiries:<br>
+        <a href="mailto:eaziesteve@gmail.com">stevezuluu@gmail.com</a>
+      </p>
+
+
+    </div>
+
+    <div class="footer-col">
+      <h3><i class="fa-solid fa-link"></i> Quick Links</h3>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#work">Our Work</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+  <h3><i class="fa-solid fa-briefcase"></i> Services</h3>
+
+  <ul>
+    <li><i class="fa-solid fa-palette"></i> Graphic Design</li>
+
+    <li><i class="fa-solid fa-cube"></i> 3D Modelling</li>
+
+    <li><i class="fa-solid fa-layer-group"></i> Digital Branding</li>
+
+    <li><i class="fa-solid fa-code-branch"></i> Automation Tools</li>
+
+    <li><i class="fa-solid fa-bezier-curve"></i> UI/UX Strategy</li>
+
+     <li><i class="fa-solid fa-globe"></i> Web Design & Development</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div class="container footer-bottom">
+    <p>
+      <i class="fa-solid fa-lock"></i> POPI & Privacy Principles |
+      <i class="fa-solid fa-file-contract"></i> Terms of Service |
+      Response within 24 hours for enquiries.
+    </p>
+
+    <p class="founder-line">
+      <i class="fa-solid fa-code"></i>Developer: Steve Zulu |
+      <i class="fa-solid fa-envelope"></i> Email: <a href="mailto:eaziesteve@gmail.com">eaziesteve@gmail.com</a> |
+      Johannesburg Creative Office.
+    </p>
+  </div>
+
+</footer>
+
+
+  <script>
+  // Optional: trigger animations on load
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('.animate-motto').classList.add('animate-motto');
+  });
+</script>
+
+  <script>
+function revealOnScroll() {
+  const reveals = document.querySelectorAll('.reveal');
+  const windowHeight = window.innerHeight;
+  const revealPoint = 120;
+
+  reveals.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+
+    if (elementTop < windowHeight - revealPoint) {
+      el.classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+</script>
+
+
+<script>
+window.addEventListener('load', () => {
+  const preloader = document.getElementById('preloader');
+  const site = document.getElementById('site-content');
+
+  preloader.style.opacity = 0;
+
+  setTimeout(() => {
+    preloader.style.display = 'none';
+    site.style.display = 'block';
+  }, 600);
+});
+</script>
+
+<script>
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+// Close modal on background click
+document.querySelectorAll('.custom-modal').forEach(modal => {
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal(modal.id);
+  });
+});
+
+// Show selected category
+function showCategory(categoryId, btn) {
+  const allCategories = ['3d','logos','posters','packaging'];
+  allCategories.forEach(id => {
+    document.getElementById(id).style.display = (id === categoryId) ? 'grid' : 'none';
+  });
+
+  // Update active button
+  document.querySelectorAll('.gallery-filters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+window.addEventListener('load', () => {
+  document.getElementById('galleryModal').style.display = 'none';
+  document.getElementById('productsModal').style.display = 'none';
+
+  const preloader = document.getElementById('preloader');
+  const site = document.getElementById('site-content');
+
+  preloader.style.opacity = 0;
+
+  setTimeout(() => {
+    preloader.style.display = 'none';
+    site.style.display = 'block';
+  }, 600);
+});
+
+</script>
+<script>
+/* OPEN PROJECT MODAL – shared handler */
+document.querySelectorAll('.js-open-project').forEach(btn => {
+ btn.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector('#projectModal h2').innerHTML =
+    '<i class="fa-brands fa-whatsapp"></i> Contact OmniCreva';
+  openModal('projectModal');
+});
+});
+
+/* Modal helpers */
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+/* Close on backdrop tap (mobile friendly) */
+document.querySelectorAll('.custom-modal').forEach(modal => {
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal(modal.id);
+  });
+});
+
+/* WhatsApp submit */
+function sendToWhatsApp(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('fullname').value;
+  const email = document.getElementById('email').value;
+  const service = document.getElementById('service').value;
+  const notes = document.getElementById('notes').value || 'None';
+
+  const message =
+`🚀 *New Project Request*
+👤 *Name:* ${name}
+📧 *Email:* ${email}
+🛠 *Service:* ${service}
+📝 *Notes:* ${notes}`;
+
+  const url = `https://wa.me/27676283210?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
+</script>
+<script>
+function openOmni(){
+  document.getElementById("omniModal").classList.add("active");
+}
+
+function closeOmni(){
+  document.getElementById("omniModal").classList.remove("active");
+}
+
+function sendToWhatsapp(e){
+  e.preventDefault();
+
+  const name = clientName.value.trim();
+  const email = clientEmail.value.trim();
+  const service = clientService.value;
+  const notes = clientNotes.value.trim() || "No additional notes";
+
+  const message =
+`*NEW OMNICREVA ENQUIRY*
+----------------------------
+👤 Name: ${name}
+📧 Email: ${email}
+🧩 Service: ${service}
+
+📝 Notes:
+${notes}
+----------------------------
+Please assist me with a quotation and process steps.`;
+
+  const url = "https://wa.me/27676283210?text=" + encodeURIComponent(message);
+  window.open(url);
+}
+</script>
+
+<script>
+function reloadOmni(){
+  window.location.reload(true);   /* forces fresh reload */
+}
+
+document.getElementById('navContact').addEventListener('click', function(e){
+  e.preventDefault();                 // stops normal anchor scroll
+  openModal('projectModal');          // opens start-project modal
+});
+
+</script>
+
+<script>
+/* ===== INFINITE TESTIMONIAL LOOP ===== */
+const track = document.querySelector('.testimonial-track');
+const cards = Array.from(track.children);
+
+/* Duplicate cards for seamless loop */
+cards.forEach(card => {
+  const clone = card.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  track.appendChild(clone);
+});
+
+/* Optional: reveal animation */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
